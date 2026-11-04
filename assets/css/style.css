@@ -1031,7 +1031,7 @@ footer {
 
 .team-photo-front,
 .team-photo-back {
-  border-radius: 4px;
+  border-radius: 0;
   backface-visibility: hidden;
 }
 
@@ -1055,7 +1055,6 @@ footer {
   color: #222;
   text-align: center;
   transform: rotateY(180deg);
-  border-radius: 0;
 }
 
 .team-photo-back p {
