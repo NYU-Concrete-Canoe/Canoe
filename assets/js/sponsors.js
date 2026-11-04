@@ -34,21 +34,31 @@
   }
 
   function renderCard(sponsor) {
-    var color = TIER_COLORS[sponsor.tier] || "#ffd700";
-    return (
-      '<div class="flip-card">' +
-      '<div class="flip-card-inner">' +
-      '<div class="card-front">' +
-      '<img src="' + esc(sponsor.logo) + '" alt="' + esc(sponsor.name) + ' Logo">' +
-      "</div>" +
-      '<div class="card-back">' +
-      "<h3>" + esc(sponsor.name) + "</h3>" +
-      '<p style="color: ' + color + '; font-weight: 700;">' +
-      esc(sponsor.tier) + " Sponsor</p>" +
-      '<p style="font-size: 0.9rem;">' + esc(sponsor.commitment) + "</p>" +
-      "</div></div></div>"
-    );
-  }
+  var color = sponsor.label
+    ? "#ffffff"
+    : TIER_COLORS[sponsor.tier] || "#ffd700";
+  var label = sponsor.label || sponsor.tier + " Sponsor";
+  var commitment = sponsor.commitment
+    ? '<p style="font-size: 0.9rem;">' + esc(sponsor.commitment) + "</p>"
+    : "";
+  var logoStyle = sponsor.label
+    ? ' style="background: white; padding: 0.75rem; border-radius: 8px;"'
+    : "";
+
+  return (
+    '<div class="flip-card" tabindex="0">' +
+    '<div class="flip-card-inner">' +
+    '<div class="card-front">' +
+    '<img src="' + esc(sponsor.logo) + '" alt="' +
+    esc(sponsor.name) + ' Logo"' + logoStyle + '>' +
+    '</div><div class="card-back">' +
+    '<h3>' + esc(sponsor.name) + '</h3>' +
+    '<p style="color: ' + color + '; font-weight: 700;">' +
+    esc(label) + '</p>' +
+    commitment +
+    '</div></div></div>'
+  );
+}
 
   function init() {
     var container = document.getElementById("sponsor-grid");

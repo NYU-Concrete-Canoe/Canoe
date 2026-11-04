@@ -1,5 +1,5 @@
 {
-  "_comment": "Team shown on the About page. 'faculty' and 'leadership' both render as cards. Leave 'image' empty if there is no headshot yet and a placeholder is used automatically. Headshots live in assets/img/headshots/. Edit through /manage/.",
+  "_comment": "Team roster for the About page. Leave image empty to use the placeholder photo. Add a funFact field to a person when their fun fact is ready.",
   "faculty": [
     {
       "name": "Weihua Jin",
@@ -12,7 +12,7 @@
     {
       "name": "Yanik",
       "role": "Captain",
-      "image": ""
+      "image": "assets/img/headshots%202027/Yanik_headshot_2027.JPG"
     },
     {
       "name": "Barnabas",
@@ -22,32 +22,32 @@
     {
       "name": "Alex",
       "role": "Principle Hull Engineer",
-      "image": ""
+      "image": "assets/img/headshots%202027/Alex_headshot_2027.JPG"
     },
     {
       "name": "Yamin",
       "role": "Principle Structural Engineer",
-      "image": ""
+      "image": "assets/img/headshots%202027/Yamin_headshot_2027.JPG"
     },
     {
       "name": "Leo",
       "role": "Construction Manager",
-      "image": ""
+      "image": "assets/img/headshots%202027/Leo_headshot_2027.JPG"
     },
     {
       "name": "Rami",
       "role": "Construction Manager",
-      "image": ""
+      "image": "assets/img/headshots%202027/Rami_headshot_2027.JPG"
     },
     {
       "name": "Samira",
       "role": "Principle Reaction Manager",
-      "image": ""
+      "image": "assets/img/headshots%202027/Samira_headshot_2027.JPG"
     },
     {
       "name": "Andrew",
       "role": "Principle Reaction Manager",
-      "image": ""
+      "image": "assets/img/headshots%202027/Andrew_headshot_2027.JPG"
     },
     {
       "name": "Joy",
@@ -62,17 +62,17 @@
     {
       "name": "Yufei",
       "role": "Principle Software Engineer",
-      "image": ""
+      "image": "assets/img/headshots%202027/Yufei_headshot_2027.JPG"
     },
     {
       "name": "Tony",
       "role": "Paddling Captain",
-      "image": ""
+      "image": "assets/img/headshots%202027/Tony_headshot_2027.JPG"
     },
     {
       "name": "Shambhavi",
       "role": "Marketing Director",
-      "image": ""
+      "image": "assets/img/headshots%202027/Shambhavi_headshot_2027.JPG"
     },
     {
       "name": "JT",

@@ -1016,3 +1016,71 @@ footer {
 @media (max-width: 720px) {
   .puzzle-grid { grid-template-columns: repeat(2, 1fr); max-width: 460px; }
 }
+
+/* Flip only the photo on About page team cards. */
+.team-photo-flip {
+  margin-bottom: 1.5rem;
+  perspective: 1000px;
+}
+
+.team-photo-flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.team-photo-front,
+.team-photo-back {
+  border-radius: 4px;
+  backface-visibility: hidden;
+}
+
+.team-photo-flip .team-photo-front {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.team-photo-back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: safe center;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: #fff;
+  color: #222;
+  text-align: center;
+  transform: rotateY(180deg);
+  border-radius: 0;
+}
+
+.team-photo-back p {
+  margin: 0;
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .team-photo-flip:hover .team-photo-flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.team-photo-flip:focus-visible .team-photo-flip-inner {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-photo-flip-inner {
+    transition: none;
+  }
+}
+
+.team-photo-back,
+#faculty-container .card .team-photo-front {
+  border: 1px solid var(--sheet-rule);
+  box-sizing: border-box;
+}

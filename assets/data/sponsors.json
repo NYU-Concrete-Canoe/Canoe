@@ -42,6 +42,11 @@
       "tier": "Gold",
       "commitment": "$2,000+ Commitment",
       "logo": "assets/img/logos/ASCELogo.jpg"
+    },
+    {
+      "name": "OpenAI",
+      "label": "Events Partner",
+      "logo": "assets/img/logos/OpenAI-logo.png"
     }
   ]
 }

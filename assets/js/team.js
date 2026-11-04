@@ -24,38 +24,41 @@ function safePath(path) {
 
 const PLACEHOLDER = "assets/img/headshots/placeholder.jpeg";
 
-// One person card. Faculty lead with the name and add an email line; students
-// lead with the photo. Both fall back to the placeholder if the file is gone.
+// Faculty lead with the name and add an email line; students lead with the photo.
+// Both fall back to the placeholder if the file is gone.
 function cardHTML(member, withEmail) {
   const name = esc(member.name || "Team Member");
   const role = esc(member.role || "NYU Concrete Canoe");
   const imagePath = esc(safePath(member.image) || PLACEHOLDER);
   const email = esc(member.email || "");
+  const funFact = typeof member.funFact === "string" ? member.funFact.trim() : "";
 
-  const img = `
-                    <img
-                        src="${imagePath}"
-                        alt="${name}"
-                        style="width: 100%; border-radius: 12px; margin-bottom: 1.5rem;"
-                        onerror="this.onerror=null; this.src='${PLACEHOLDER}'; this.style.opacity='0.5';"
-                    >`;
+  const photo = `
+    <div class="team-photo-flip" tabindex="0" aria-label="About ${name}">
+      <div class="team-photo-flip-inner">
+        <img
+          class="team-photo-front"
+          src="${imagePath}"
+          alt="${name}"
+          onerror="this.onerror=null; this.src='${PLACEHOLDER}'; this.style.opacity='0.5';"
+        >
+        <div class="team-photo-back">
+          <strong>${name}</strong>
+          ${funFact ? `<p><strong>Fun fact</strong><br>${esc(funFact)}</p>` : ""}
+        </div>
+      </div>
+    </div>`;
 
-  if (withEmail) {
-    return `
-                <div class="card">
-                    <h3>${name}</h3>${img}
-                    <p>${role}</p>
-                    ${email ? `<p style="font-size: 1rem; opacity: 0.8;">${email}</p>` : ""}
-                </div>
-                `;
-  }
+  const emailLine = withEmail && email
+    ? `<p style="font-size: 1rem; opacity: 0.8;">${email}</p>`
+    : "";
 
   return `
-                <div class="card">${img}
-                    <h3>${name}</h3>
-                    <p>${role}</p>
-                </div>
-                `;
+    <div class="card">
+      ${withEmail ? `<h3>${name}</h3>${photo}` : `${photo}<h3>${name}</h3>`}
+      <p>${role}</p>
+      ${emailLine}
+    </div>`;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
